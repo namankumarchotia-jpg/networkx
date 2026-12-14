@@ -37,6 +37,12 @@ class TestPreCheck:
         FG = nx.Graph()
         assert not vf2pp_is_isomorphic(FG, SG)
 
+    @pytest.mark.parametrize("graph_class", graph_classes)
+    def test_both_graphs_empty(self, graph_class):
+        assert vf2pp_is_isomorphic(graph_class(), graph_class())
+        assert vf2pp_isomorphism(graph_class(), graph_class()) == {}
+        assert list(vf2pp_all_isomorphisms(graph_class(), graph_class())) == [{}]
+
     def test_different_order1(self):
         SG = nx.path_graph(5)
         FG = nx.path_graph(6)
@@ -122,7 +128,7 @@ class TestAllGraphTypesEdgeCases:
     def test_both_graphs_empty(self, graph_type):
         G = graph_type()
         H = graph_type()
-        assert vf2pp_isomorphism(G, H) is None
+        assert vf2pp_isomorphism(G, H) == {}
 
         G.add_node(0)
 
